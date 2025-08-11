@@ -1,15 +1,18 @@
-// Setting up our test framework
-const chai = require("chai");
-const expect = chai.expect;
-const chaiAsPromised = require("chai-as-promised");
-chai.use(chaiAsPromised);
+let chai, expect;
+
+before(async () => {
+  chai = await import("chai");
+  expect = chai.expect;
+  const chaiAsPromised = await import("chai-as-promised");
+  chai.use(chaiAsPromised.default);
+});
 
 // We need Pact in order to use it in our test
 const { provider } = require("../pact");
 const { eachLike } = require("@pact-foundation/pact").MatchersV3;
 
 // Importing our system under test (the orderClient) and our Order model
-const { Order } = require("./order"); 
+const { Order } = require("./order");
 const { fetchOrders } = require("./orderClient");
 
 // This is where we start writing our test
