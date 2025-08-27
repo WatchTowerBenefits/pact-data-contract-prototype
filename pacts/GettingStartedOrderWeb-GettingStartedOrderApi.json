@@ -4,6 +4,83 @@
   },
   "interactions": [
     {
+      "description": "a request for opportunities",
+      "providerStates": [
+        {
+          "name": "there are opportunities"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Content-Type": "application/json",
+          "X-API-AUTHTOKEN": "57n2BqPfP-I8WmiYSooa8Q"
+        },
+        "method": "GET",
+        "path": "/dashboard/my-opportunities/1/opportunity_status/desc"
+      },
+      "response": {
+        "body": {
+          "meta_data": {
+            "current_page": 1,
+            "offset_value": 0,
+            "per_page": 20,
+            "total_pages": 16,
+            "total_record_count": 312
+          },
+          "projects": [
+            {
+              "broker_id": 7,
+              "broker_name": "Brown & Brown (Illinois) - Non-Medical GA",
+              "carrier_opportunity_quote_statuses": [
+                "Closed"
+              ],
+              "document_id": 3793,
+              "employer_id": 499,
+              "employer_name": "Weigel Broadcasting, Co. ",
+              "employer_total_lives": 450,
+              "opportunity_status": "submitted",
+              "opportunity_type": "rfp",
+              "project_created_at": "2019-01-01T15:27:32.326Z",
+              "project_due_date": "2018-10-31",
+              "project_effective_date": "2019-01-01",
+              "project_id": 587,
+              "project_release_date": null,
+              "project_state": "rfp_completed",
+              "project_type": "Projects::RfpPlacementEvent"
+            }
+          ]
+        },
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "matchingRules": {
+          "body": {
+            "$.projects": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$.projects[*].carrier_opportunity_quote_statuses": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            }
+          },
+          "header": {},
+          "status": {}
+        },
+        "status": 200
+      }
+    },
+    {
       "description": "a request for orders",
       "providerStates": [
         {

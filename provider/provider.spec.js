@@ -13,7 +13,7 @@ let port;
 let opts;
 let app;
 
-const hostname = "127.0.0.1"
+const hostname = "127.0.0.1";
 
 // Verify that the provider meets all consumer expectations
 describe("Pact Verification", () => {
@@ -27,7 +27,18 @@ describe("Pact Verification", () => {
       // we are starting it locally and defined the port above
       providerBaseUrl: `http://${hostname}:${port}`,
       // You can set the log level here, useful for debugging
-      logLevel: "info"
+      logLevel: "info",
+      // Add state handlers for provider states
+      stateHandlers: {
+        "there are orders": () => {
+          // Orders data is already loaded
+          return Promise.resolve();
+        },
+        "there are opportunities": () => {
+          // Opportunities data is already loaded
+          return Promise.resolve();
+        },
+      },
     };
 
     // The PACT_URL can either be a path to a local file
@@ -35,15 +46,15 @@ describe("Pact Verification", () => {
     if (process.env.PACT_URL) {
       opts = {
         ...opts,
-        pactUrls: [process.env.PACT_URL]
-      }
+        pactUrls: [process.env.PACT_URL],
+      };
       // as a convenience, we have provided a path to the example consumer/provider pact
       // generated when running npm run test:consumer
     } else if (!process.env.PACT_URL && !process.env.PACT_BROKER_BASE_URL) {
       opts = {
         ...opts,
-        pactUrls: [pactFile]
-      }
+        pactUrls: [pactFile],
+      };
     }
 
     // If we have a broker, then some more options are relevant
@@ -58,8 +69,7 @@ describe("Pact Verification", () => {
         providerVersionBranch: process.env.GIT_BRANCH,
         // we only want to publish pacts if we are in CI
         publishVerificationResult: !!process.env.CI ?? false,
-      }
-
+      };
 
       // we need to setup our broker authentication options
       // if setup
@@ -67,13 +77,13 @@ describe("Pact Verification", () => {
         opts = {
           ...opts,
           pactBrokerUsername: process.env.PACT_BROKER_USERNAME,
-          pactBrokerPassword: process.env.PACT_BROKER_PASSWORD
-        }
+          pactBrokerPassword: process.env.PACT_BROKER_PASSWORD,
+        };
       } else if (process.env.PACT_BROKER_TOKEN) {
         opts = {
           ...opts,
           pactBrokerToken: process.env.PACT_BROKER_TOKEN,
-        }
+        };
       }
 
       // if we have a PACT_URL provided to use by the Pact broker
@@ -87,19 +97,19 @@ describe("Pact Verification", () => {
           // over the pacts we retrieve
           consumerVersionSelectors: [
             { mainBranch: true },
-            { deployedOrReleased: true }
+            { deployedOrReleased: true },
           ],
           // Dont allow pending pacts that haven't had a successful
           // verification to block provider build
           enablePending: true,
           // Allow the provider to catch any in-flight work in progress
           // pacts from the consumers
-          includeWipPactsSince: "2022-01-01"
-        }
+          includeWipPactsSince: "2022-01-01",
+        };
       }
     }
 
-    app = server.listen('3000', '127.0.0.1', () => {
+    app = server.listen("3000", "127.0.0.1", () => {
       console.log(`Provider service listening on http://localhost:${port}`);
     });
   });
@@ -110,9 +120,8 @@ describe("Pact Verification", () => {
     }
   });
 
-
   it("should validate the expectations of Order Web", () => {
-    console.log(opts)
+    console.log(opts);
     return new Verifier(opts)
       .verifyProvider()
       .then((output) => {
