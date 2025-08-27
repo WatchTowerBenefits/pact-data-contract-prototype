@@ -12,12 +12,7 @@ server.use((_, res, next) => {
 });
 
 // "In memory" data store
-let dataStore = require("./data/orders.js");
 let opportunitiesStore = require("./data/opportunities.js");
-
-server.get("/orders", (_, res) => {
-  res.json(dataStore);
-});
 
 server.get(
   "/dashboard/my-opportunities/1/opportunity_status/desc",
@@ -34,6 +29,5 @@ server.get(
 
 module.exports = {
   server,
-  dataStore,
   opportunitiesStore,
 };

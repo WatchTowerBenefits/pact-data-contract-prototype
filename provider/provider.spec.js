@@ -28,17 +28,6 @@ describe("Pact Verification", () => {
       providerBaseUrl: `http://${hostname}:${port}`,
       // You can set the log level here, useful for debugging
       logLevel: "info",
-      // Add state handlers for provider states
-      stateHandlers: {
-        "there are orders": () => {
-          // Orders data is already loaded
-          return Promise.resolve();
-        },
-        "there are opportunities": () => {
-          // Opportunities data is already loaded
-          return Promise.resolve();
-        },
-      },
     };
 
     // The PACT_URL can either be a path to a local file
