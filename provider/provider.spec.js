@@ -109,7 +109,7 @@ describe("Pact Verification", () => {
     }
   });
 
-  it("should validate the expectations of Order Web", () => {
+  it("should validate the expectations of Project Web", () => {
     console.log(opts);
     return new Verifier(opts)
       .verifyProvider()

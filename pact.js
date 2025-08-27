@@ -2,8 +2,8 @@ const pact = require("@pact-foundation/pact");
 const Pact = pact.PactV3;
 const path = require("path");
 const process = require("process");
-const consumerName = "GettingStartedOrderWeb";
-const providerName = "GettingStartedOrderApi";
+const consumerName = "ProjectWeb";
+const providerName = "ProjectApi";
 const pactFile = path.resolve(`./pacts/${consumerName}-${providerName}.json`);
 
 module.exports = {
@@ -17,7 +17,7 @@ const provider = new Pact({
   host: "127.0.0.1",
   consumer: consumerName,
   provider: providerName,
-  host: "127.0.0.1"
+  host: "127.0.0.1",
 });
 
 // used to kill any left over mock server instances in case of errors
